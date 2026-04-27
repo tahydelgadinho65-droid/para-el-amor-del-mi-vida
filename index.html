@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<body style="margin:0; background:#000; overflow:hidden;">
+  <canvas id="sky"></canvas>
+  <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:white; font-family:sans-serif; text-align:center; pointer-events:none;">
+    <h1 style="font-weight:100; letter-spacing:5px;">20 de febrero de 2026</h1>
+    <p style="opacity:0.7;">La noche que el cosmos se alineó para unirnos.</p>
+  </div>
+  <script>
+    const canvas = document.getElementById('sky');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    for(let i=0; i<400; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 1.5,
+        speed: Math.random() * 0.5
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0,0,canvas.width, canvas.height);
+      ctx.fillStyle = 'white';
+      stars.forEach(s => {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI*2);
+        ctx.fill();
+        s.y -= s.speed;
+        if(s.y < 0) s.y = canvas.height;
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>
